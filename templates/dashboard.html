@@ -1,0 +1,18 @@
+<h2>Hello, {{ current_user.name }}!</h2>
+<p>Current time: {{ time_now }}</p>
+<form method="POST">
+    <input type="text" name="task" placeholder="Enter reminder" required>
+    <button type="submit">Add Reminder</button>
+</form>
+
+<h3>Your Reminders:</h3>
+<ul>
+    {% for r in reminders %}
+        <li>{{ r.task }}</li>
+    {% else %}
+        <li>No reminders</li>
+    {% endfor %}
+</ul>
+
+<a href="/logout">Logout</a>
+
